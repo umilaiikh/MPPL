@@ -47,7 +47,7 @@ Aplikasi manajemen homestay dan reservasi berbasis Laravel 12 dengan dukungan PW
 Akun administrator awal:
 
 - Username: `admin`
-- Password: `Admin12345!`
+- Password: `DesaWisata123!`
 
 **Segera ganti password administrator setelah login pertama.** Akun ini hanya untuk instalasi awal, jangan digunakan sebagai akun bersama.
 
