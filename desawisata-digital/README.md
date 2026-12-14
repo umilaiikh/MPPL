@@ -78,16 +78,6 @@ Offline mode menyimpan reservasi baru secara lokal. Perubahan status, pembayaran
 
 Target NFR-01 (72 jam) dan NFR-02 (≥98%) harus diuji pada perangkat pilot dengan simulasi pemutusan jaringan selama 72 jam, kemudian rekonsiliasi hasil. Angka dashboard sinkronisasi merupakan hasil record yang tercatat di aplikasi, bukan bukti pengujian jaringan 72 jam.
 
-## Pengingat pembayaran
-
-Command `payments:send-reminders` mencari tagihan pending yang jatuh tempo dalam tiga hari atau sudah terlambat. Pengingat dikirim melalui email jika email pengelola tersedia; jika tidak, catatan pengingat disimpan di database. Atur scheduler Laravel di server:
-
-```cron
-* * * * * cd /path/ke/desawisata-digital && php artisan schedule:run >> /dev/null 2>&1
-```
-
-Konfigurasikan SMTP produksi pada `.env` untuk pengiriman email nyata. `MAIL_MAILER=log` hanya menulis email ke log aplikasi.
-
 ## Backup dan pemulihan
 
 Atur variabel database dari `.env`, lalu jadwalkan backup harian:
@@ -103,25 +93,6 @@ bash scripts/restore.sh storage/backups/nama-backup.sql.gz
 ```
 
 Script restore akan meminta konfirmasi karena database tujuan akan ditimpa.
-
-## Deployment produksi
-
-1. Siapkan server PHP 8.2+, MySQL, Composer, domain, dan HTTPS.
-2. Upload source code tanpa `.env`, `vendor`, atau cache hasil build lokal.
-3. Jalankan `composer install`.
-4. Buat `.env` dari `.env.example`, isi APP_URL, APP_KEY baru, database, SMTP, dan set `APP_DEBUG=false`.
-5. Jalankan `php artisan migrate --force --seed`.
-6. Arahkan document root web server ke folder `public/`, bukan root proyek.
-7. Pastikan `storage/` dan `bootstrap/cache/` dapat ditulis oleh user web server.
-8. Jalankan `php artisan optimize` dan pastikan `/up` menghasilkan HTTP 200.
-9. Aktifkan cron scheduler dan backup harian.
-10. Uji HTTPS, login per role, reservasi online, putus-sambung internet, antrean offline, konflik, pengingat email, audit, dan restore backup sebelum go-live.
-
-Jangan commit `.env`, password, APP_KEY, dump database berisi data pribadi, atau backup ke repositori publik. Simpan cadangan APP_KEY secara aman karena kolom nama dan nomor telepon tamu dienkripsi menggunakan key tersebut; kehilangan atau mengganti APP_KEY tanpa prosedur re-enkripsi akan membuat data lama tidak dapat dibaca.
-
-## Parallel run dan rollback
-
-Selama pilot, proses lama (spreadsheet/WhatsApp) tetap menjadi pembanding dan sumber fallback sampai Gate penerimaan disetujui. Tetapkan cut-off dan penanggung jawab rekonsiliasi harian. Jika ada defect kritis, hentikan input baru ke aplikasi, lanjutkan pencatatan pada proses lama, ekspor data transaksi aplikasi, perbaiki di staging, lakukan rekonsiliasi, lalu ulangi UAT sebelum cutover. Jangan melakukan rollback database produksi tanpa backup dan persetujuan penanggung jawab data.
 
 ## Pengujian
 
