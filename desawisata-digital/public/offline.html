@@ -1,3 +1,163 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#315b4c"><title>Mode Offline · DesaWisata Digital"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/app.css"><style>
-body{background:#f5f7f4;color:#26352d;font-family:Arial,sans-serif;margin:0}.offline-wrap{max-width:760px;margin:28px auto;padding:20px}.offline-card{background:white;border:1px solid #e1e8e2;border-radius:18px;padding:24px;box-shadow:0 8px 28px #173b2410}.offline-card h1{font-size:25px}.offline-card label{display:block;font-weight:600;margin:12px 0 5px}.offline-card input,.offline-card select,.offline-card textarea{width:100%;padding:11px;border:1px solid #ccd8ce;border-radius:9px}.offline-card button{margin-top:18px;background:#315b4c;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:700}.status{padding:10px;border-radius:9px;background:#edf4ef;margin:12px 0}.muted{color:#63736a;font-size:14px}.queue-item{padding:12px;border-bottom:1px solid #e7ece8}.queue-item small{display:block;color:#66756d}.danger{color:#9c3030}
-</style></head><body><main class="offline-wrap"><div class="offline-card"><p><strong>DESAWISATA DIGITAL</strong> · MODE OFFLINE</p><h1>Pencatatan Reservasi</h1><p class="muted">Data disimpan di perangkat dan dikirim ke server saat koneksi kembali tersedia. Pastikan data homestay dan tarif sudah tersimpan dari penggunaan online sebelumnya.</p><div id="connection" class="status">Memeriksa koneksi...</div><form id="offlineReservation"><label>Nama Tamu</label><input name="guest_name" required maxlength="150"><label>Nomor Telepon</label><input name="guest_phone" required maxlength="30"><label>Homestay</label><select name="homestay_id" id="homes" required><option value="">Data homestay belum tersedia</option></select><label>Tarif Resmi</label><select name="tariff_id" id="tariffs" required><option value="">Data tarif belum tersedia</option></select><label>Check-in</label><input type="date" name="check_in" required><label>Check-out</label><input type="date" name="check_out" required><label>Jumlah Tamu</label><input type="number" name="guests" min="1" required><label>Estimasi Pengunjung</label><input type="number" name="estimated_visitors" min="0" value="0"><label>Nomor Kamar</label><input type="number" name="room_no" min="1" required><label>Catatan</label><textarea name="notes" rows="2"></textarea><button type="submit">Simpan Reservasi di Perangkat</button></form><h2 style="font-size:19px;margin-top:28px">Antrean Sinkronisasi</h2><div id="queue" class="muted">Belum ada data.</div></div></main><script src="/js/offline.js"></script></body></html>
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#315b4c">
+
+    <title>Mode Offline · DesaWisata Digital</title>
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/css/app.css">
+
+    <style>
+        body {
+            background: #f5f7f4;
+            color: #26352d;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .offline-wrap {
+            max-width: 760px;
+            margin: 28px auto;
+            padding: 20px;
+        }
+
+        .offline-card {
+            background: white;
+            border: 1px solid #e1e8e2;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 28px #173b2410;
+        }
+
+        .offline-card h1 {
+            font-size: 25px;
+        }
+
+        .offline-card label {
+            display: block;
+            font-weight: 600;
+            margin: 12px 0 5px;
+        }
+
+        .offline-card input,
+        .offline-card select,
+        .offline-card textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd8ce;
+            border-radius: 9px;
+        }
+
+        .offline-card button {
+            margin-top: 18px;
+            background: #315b4c;
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 9px;
+            background: #edf4ef;
+            margin: 12px 0;
+        }
+
+        .muted {
+            color: #63736a;
+            font-size: 14px;
+        }
+
+        .queue-item {
+            padding: 12px;
+            border-bottom: 1px solid #e7ece8;
+        }
+
+        .queue-item small {
+            display: block;
+            color: #66756d;
+        }
+
+        .danger {
+            color: #9c3030;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="offline-wrap">
+        <div class="offline-card">
+            <p>
+                <strong>DESAWISATA DIGITAL</strong> · MODE OFFLINE
+            </p>
+
+            <h1>Pencatatan Reservasi</h1>
+
+            <p class="muted">
+                Data disimpan di perangkat dan dikirim ke server saat koneksi kembali tersedia. Pastikan data homestay dan tarif sudah tersimpan dari penggunaan online sebelumnya.
+            </p>
+
+            <div id="connection" class="status">
+                Memeriksa koneksi...
+            </div>
+
+            <form id="offlineReservation">
+                <label>Nama Tamu</label>
+                <input name="guest_name" required maxlength="150">
+
+                <label>Nomor Telepon</label>
+                <input name="guest_phone" required maxlength="30">
+
+                <label>Homestay</label>
+                <select name="homestay_id" id="homes" required>
+                    <option value="">Data homestay belum tersedia</option>
+                </select>
+
+                <label>Tarif Resmi</label>
+                <select name="tariff_id" id="tariffs" required>
+                    <option value="">Data tarif belum tersedia</option>
+                </select>
+
+                <label>Check-in</label>
+                <input type="date" name="check_in" required>
+
+                <label>Check-out</label>
+                <input type="date" name="check_out" required>
+
+                <label>Jumlah Tamu</label>
+                <input type="number" name="guests" min="1" required>
+
+                <label>Estimasi Pengunjung</label>
+                <input type="number" name="estimated_visitors" min="0" value="0">
+
+                <label>Nomor Kamar</label>
+                <input type="number" name="room_no" min="1" required>
+
+                <label>Catatan</label>
+                <textarea name="notes" rows="2"></textarea>
+
+                <button type="submit">
+                    Simpan Reservasi di Perangkat
+                </button>
+            </form>
+
+            <h2 style="font-size:19px;margin-top:28px">
+                Antrean Sinkronisasi
+            </h2>
+
+            <div id="queue" class="muted">
+                Belum ada data.
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/offline.js"></script>
+</body>
+
+</html>
